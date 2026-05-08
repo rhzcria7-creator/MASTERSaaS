@@ -1,0 +1,9 @@
+{
+  "name": "QCRM",
+  "description": "High-performance AI-driven CRM with fluid animations and real-time lead management.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

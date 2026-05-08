@@ -1,0 +1,28 @@
+.flowing-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.flowing-menu-item {
+  position: relative;
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  text-decoration: none;
+  color: var(--wheat-900);
+  transition: color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.flowing-menu-line {
+  height: 2px;
+  background: var(--olive-500);
+  width: 0;
+  transition: width 0.3s;
+}
+
+.flowing-menu-item:hover .flowing-menu-line {
+  width: 3rem;
+}
