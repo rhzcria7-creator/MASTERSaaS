@@ -1,5 +1,8 @@
 import { useState } from 'react';
-import { Settings as SettingsIcon, Link2, User, Bell, Lock } from 'lucide-react';
+import { 
+  Link2,
+  User
+} from 'lucide-react';
 import BorderGlow from './react-bits/BorderGlow';
 
 export const Settings = () => {

@@ -7,27 +7,11 @@ import {
   Search, 
   Settings,
   ArrowLeft, 
-  Edit, 
-  DollarSign, 
-  Clock, 
-  TrendingUp, 
-  ArrowRight,
-  Mail,
-  Phone,
-  Paperclip,
-  CheckCircle2,
-  Lock,
-  EyeOff,
-  Eye,
-  Compass,
-  Bolt,
-  GitBranch,
-  Rocket
+  Edit,
+  TrendingUp
 } from 'lucide-react';
 import Dock from './react-bits/Dock';
 import GlassIcons from './react-bits/GlassIcons';
-import { useTranslation } from '../contexts/TranslationContext';
-
 import MetallicPaint from './react-bits/MetallicPaint';
 
 /**
@@ -82,8 +66,6 @@ export const BottomNavBar = ({ activeTab, onTabChange }: {
   activeTab: string; 
   onTabChange: (tab: string) => void 
 }) => {
-  const { t } = useTranslation();
-  
   const glassItems = [
     { id: 'dashboard', label: 'Studio', icon: <LayoutDashboard size={24} />, color: 'green' },
     { id: 'leads', label: 'Leads', icon: <Users size={24} />, color: 'blue' },
@@ -113,8 +95,6 @@ export const DesktopNav = ({ activeTab, onTabChange }: {
   activeTab: string; 
   onTabChange: (tab: string) => void 
 }) => {
-  const { t } = useTranslation();
-
   const dockItems = [
     <button key="dashboard" onClick={() => onTabChange('dashboard')} className={`flex items-center justify-center bg-zinc-900 border border-white/10 w-full h-full rounded-2xl ${activeTab === 'dashboard' ? 'text-primary ring-2 ring-primary/50' : 'text-white/40 hover:text-white'}`}>
       <LayoutDashboard size={24} />

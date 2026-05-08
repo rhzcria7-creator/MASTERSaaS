@@ -5,14 +5,7 @@ import {
   BarChart3, 
   Mail, 
   Phone,
-  Layout,
-  Cpu,
-  Cloud,
-  Layers,
-  CheckCircle2,
-  Calendar,
-  User,
-  ArrowRight
+  Layout
 } from 'lucide-react';
 import { MetricCard } from './BaseLayout';
 import BorderGlow from './react-bits/BorderGlow';

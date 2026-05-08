@@ -89,6 +89,8 @@ export default function GradientText({
       className={`animated-gradient-text ${showBorder ? 'with-border' : ''} ${className}`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onTouchStart={handleMouseEnter}
+      onTouchEnd={handleMouseLeave}
     >
       {showBorder && <motion.div className="gradient-overlay" style={{ ...gradientStyle, backgroundPosition } as any} />}
       <motion.div className="text-content" style={{ ...gradientStyle, backgroundPosition } as any}>

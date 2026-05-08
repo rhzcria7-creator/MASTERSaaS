@@ -4,11 +4,9 @@ import {
   Award, 
   Handshake, 
   Download,
-  Calendar,
   CheckCircle2,
   Phone,
   Mail,
-  ArrowUpRight,
   Minus,
   DollarSign
 } from 'lucide-react';
@@ -66,7 +64,7 @@ export const StudioPerformance = () => {
       animate={{ opacity: 1 }}
       className="max-w-6xl mx-auto px-6 py-12 pb-32 space-y-12"
     >
-      <header className="flex justify-between items-end">
+      <header className="flex flex-wrap gap-4 justify-between items-end">
         <div>
           <p className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] mb-2 font-mono">Performance Matrix</p>
           <h2 className="text-4xl font-medium text-white tracking-tighter font-serif italic">Studio Intelligence</h2>
@@ -131,7 +129,7 @@ export const StudioPerformance = () => {
 
         <BorderGlow className="md:col-span-2">
           <div className="p-8 min-h-[400px] flex flex-col h-full bg-zinc-950/20 backdrop-blur-sm">
-            <div className="flex justify-between items-center mb-8 border-b border-white/10 pb-4">
+            <div className="flex flex-wrap gap-4 justify-between items-center mb-8 border-b border-white/10 pb-4">
               <h3 className="text-xl font-bold text-white tracking-tight font-serif italic">Revenue Forecast</h3>
               <div className="flex gap-2">
                 {['1M', '3M', '1Y'].map(opt => (

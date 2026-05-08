@@ -74,7 +74,7 @@ export const AutomationFlow = () => {
         {nodes.map((node, idx) => (
           <div key={idx} className="w-full flex flex-col items-center">
             <BorderGlow className="w-full max-w-2xl">
-              <div className="p-10 flex flex-col h-full bg-zinc-950/20 backdrop-blur-sm">
+              <div className={`p-10 flex flex-col h-full ${node.bg || 'bg-zinc-950/20'} ${node.border ? `border ${node.border}` : ''} backdrop-blur-sm rounded-[24px]`}>
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-6">
                     <div className={`w-16 h-16 rounded-[24px] flex items-center justify-center ${node.color} bg-white/5 border border-white/10 shadow-inner`}>
@@ -83,6 +83,7 @@ export const AutomationFlow = () => {
                     <div>
                       <span className="text-[10px] font-bold text-white/30 uppercase tracking-[0.2em] block mb-1">{node.type}</span>
                       <h3 className="text-3xl italic font-serif font-medium text-white tracking-tight">{node.title}</h3>
+                      {node.desc && <p className="text-sm text-white/50 mt-2 max-w-sm">{node.desc}</p>}
                     </div>
                   </div>
                   {node.status ? (
@@ -98,7 +99,7 @@ export const AutomationFlow = () => {
                 </div>
 
                 {node.tags && (
-                  <div className="mt-8 pt-8 border-t border-white/10 flex items-center gap-4">
+                  <div className="mt-8 pt-8 border-t border-white/10 flex flex-wrap items-center gap-4">
                     {node.tags.map(tag => (
                       <span key={tag} className="text-[10px] font-bold text-primary bg-white/5 px-5 py-2.5 rounded-2xl border border-white/10 tracking-widest uppercase">
                         {tag}

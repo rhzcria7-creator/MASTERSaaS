@@ -80,17 +80,20 @@
 }
 
 .icon-btn:focus-visible .icon-btn__back,
-.icon-btn:hover .icon-btn__back {
+.icon-btn:hover .icon-btn__back,
+.icon-btn:active .icon-btn__back {
   transform: rotate(25deg) translate3d(-0.5em, -0.5em, 0.5em);
 }
 
 .icon-btn:focus-visible .icon-btn__front,
-.icon-btn:hover .icon-btn__front {
+.icon-btn:hover .icon-btn__front,
+.icon-btn:active .icon-btn__front {
   transform: translate3d(0, 0, 2em);
 }
 
 .icon-btn:focus-visible .icon-btn__label,
-.icon-btn:hover .icon-btn__label {
+.icon-btn:hover .icon-btn__label,
+.icon-btn:active .icon-btn__label {
   opacity: 1;
   transform: translateY(20%);
 }

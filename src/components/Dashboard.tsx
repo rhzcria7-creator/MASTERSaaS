@@ -1,16 +1,9 @@
 import { motion } from 'motion/react';
 import { 
   Building2, 
-  MapPin, 
-  Clock, 
-  CheckCircle2, 
   ArrowRight,
   Plus,
-  Copy,
-  Settings,
   TrendingUp,
-  Handshake,
-  TrendingDown,
   Slack,
   Github,
   Database,
@@ -21,7 +14,7 @@ import {
   Zap,
   Layout
 } from 'lucide-react';
-import { DesktopNav, MetricCard } from './BaseLayout';
+import { MetricCard } from './BaseLayout';
 import ShinyText from './react-bits/ShinyText';
 import BorderGlow from './react-bits/BorderGlow';
 import LogoLoop from './react-bits/LogoLoop';
