@@ -108,6 +108,8 @@ const ShinyText = ({
       style={{ ...gradientStyle, backgroundPosition } as any}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onTouchStart={handleMouseEnter}
+      onTouchEnd={handleMouseLeave}
     >
       {text}
     </motion.span>

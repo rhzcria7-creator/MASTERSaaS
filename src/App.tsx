@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { TopAppBar, BottomNavBar, DesktopNav } from "./components/BaseLayout";
 import { Dashboard } from "./components/Dashboard";
@@ -140,7 +140,7 @@ export default function App() {
                 onTabChange={(tab) => setCurrentScreen(tab as Screen)}
               />
 
-              <main className="flex-1 overflow-x-hidden relative h-full">
+              <main className="flex-1 overflow-x-hidden overflow-y-auto relative h-full pb-[80px]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentScreen}
