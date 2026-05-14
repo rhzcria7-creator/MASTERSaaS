@@ -1,9 +1,12 @@
 import { motion } from 'motion/react';
 import { 
+  Plus, 
   Filter, 
   Terminal, 
   ArrowRight,
+  ExternalLink,
   Code,
+  Zap,
   Globe,
   Database,
   Slack,

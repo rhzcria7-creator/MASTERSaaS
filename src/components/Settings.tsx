@@ -1,12 +1,23 @@
 import { useState } from 'react';
-import { 
-  Link2,
-  User
-} from 'lucide-react';
+import { Link2, User } from 'lucide-react';
 import BorderGlow from './react-bits/BorderGlow';
+import { useAuth } from '../contexts/AuthContext';
 
 export const Settings = () => {
-    const [linktree, setLinktree] = useState('');
+    const { profile, updateUserProfile } = useAuth();
+    const [linktree, setLinktree] = useState(profile?.linktreeUrl || '');
+    const [name, setName] = useState(profile?.email || ''); // Assuming email for now as name placeholder
+    const [saving, setSaving] = useState(false);
+    const [success, setSuccess] = useState(false);
+
+    const handleSave = async () => {
+        setSaving(true);
+        setSuccess(false);
+        await updateUserProfile({ linktreeUrl: linktree });
+        setSaving(false);
+        setSuccess(true);
+        setTimeout(() => setSuccess(false), 3000);
+    };
     
     return (
         <div className="p-6 md:p-10 max-w-4xl mx-auto flex flex-col gap-8">
@@ -32,6 +43,13 @@ export const Settings = () => {
                         placeholder="linktr.ee/seuusuario"
                         className="w-full bg-zinc-950 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-primary outline-none"
                     />
+                    <button 
+                        onClick={handleSave}
+                        className={`mt-4 w-full text-white font-bold py-2 rounded-lg transition-all ${success ? 'bg-green-600 hover:bg-green-700' : 'bg-primary hover:bg-primary/90'}`}
+                        disabled={saving}
+                    >
+                        {saving ? 'Salvando...' : success ? 'Salvo com sucesso!' : 'Salvar Linktree'}
+                    </button>
                 </BorderGlow>
             </section>
         </div>

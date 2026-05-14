@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { TopAppBar, BottomNavBar, DesktopNav } from "./components/BaseLayout";
 import { Dashboard } from "./components/Dashboard";
@@ -11,7 +11,9 @@ import { LeadDetail } from "./components/LeadDetail";
 import { StudioPerformance } from "./components/StudioPerformance";
 import { AutomationFlow } from "./components/AutomationFlow";
 import { Integrations } from "./components/Integrations";
+import { AIChat } from "./components/AIChat";
 import { Settings } from "./components/Settings";
+import { Checkout } from "./components/Checkout";
 import { Auth } from "./components/Auth";
 import { PlanSelection } from "./components/PlanSelection";
 import Galaxy from "./components/react-bits/Galaxy";
@@ -27,11 +29,13 @@ type Screen =
   | "ai"
   | "flows"
   | "settings"
+  | "checkout"
   | "more"
   | "auth";
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState<Screen>("dashboard");
+  const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
   const { user, profile, loading: authLoading } = useAuth();
   const [showLoader, setShowLoader] = useState(true);
   const { t } = useTranslation();
@@ -40,23 +44,25 @@ export default function App() {
     switch (currentScreen) {
       case "dashboard":
         return (
-          <Dashboard onProjectClick={() => setCurrentScreen("lead-detail")} />
+          <Dashboard onProjectClick={(id) => { setSelectedLeadId(id); setCurrentScreen("lead-detail"); }} />
         );
       case "lead-detail":
-        return <LeadDetail onBack={() => setCurrentScreen("dashboard")} />;
+        return <LeadDetail leadId={selectedLeadId} onBack={() => setCurrentScreen("dashboard")} />;
       case "leads":
         return <StudioPerformance />;
       case "ai":
-        return <Integrations />;
+        return <AIChat />;
       case "flows":
         return <AutomationFlow />;
       case "settings":
         return <Settings />;
+      case "checkout":
+        return <Checkout />;
       case "more":
         return <StudioPerformance />;
       default:
         return (
-          <Dashboard onProjectClick={() => setCurrentScreen("lead-detail")} />
+          <Dashboard onProjectClick={(id) => { setSelectedLeadId(id); setCurrentScreen("lead-detail"); }} />
         );
     }
   };
@@ -140,7 +146,7 @@ export default function App() {
                 onTabChange={(tab) => setCurrentScreen(tab as Screen)}
               />
 
-              <main className="flex-1 overflow-x-hidden overflow-y-auto relative h-full pb-[80px]">
+              <main className="flex-1 overflow-x-hidden relative h-full">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentScreen}

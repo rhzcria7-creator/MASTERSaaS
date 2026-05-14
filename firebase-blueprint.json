@@ -8,6 +8,15 @@
         "email": {
           "type": "string"
         },
+        "displayName": {
+          "type": "string"
+        },
+        "photoURL": {
+          "type": "string"
+        },
+        "linktreeUrl": {
+          "type": "string"
+        },
         "role": {
           "type": "string",
           "enum": ["user", "admin"]
@@ -26,6 +35,31 @@
         }
       },
       "required": ["email", "role", "plan", "createdAt", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A task associated with a lead",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "dueDate": { "type": "string", "format": "date-time" },
+        "assignedTo": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "completed", "createdAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "A potential client/project",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phase": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phase", "userId", "createdAt"]
     }
   },
   "firestore": {
@@ -34,6 +68,18 @@
         "$ref": "#/entities/User"
       },
       "description": "User profiles including their subscription plan"
+    },
+    "/leads/{leadId}": {
+      "schema": {
+        "$ref": "#/entities/Lead"
+      },
+      "description": "Leads/projects"
+    },
+    "/leads/{leadId}/tasks/{taskId}": {
+      "schema": {
+        "$ref": "#/entities/Task"
+      },
+      "description": "Tasks associated with a lead"
     }
   }
 }

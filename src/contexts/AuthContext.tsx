@@ -10,6 +10,7 @@ export interface UserProfile {
   email: string;
   role: UserRole;
   plan: UserPlan;
+  linktreeUrl?: string;
   createdAt: any;
   updatedAt: any;
 }
@@ -23,6 +24,7 @@ interface AuthContextType {
   signUpWithEmail: (email: string, pass: string) => Promise<void>;
   logout: () => Promise<void>;
   updateUserPlan: (plan: UserPlan) => Promise<void>;
+  updateUserProfile: (data: Partial<UserProfile>) => Promise<void>;
   error: string | null;
 }
 
@@ -35,6 +37,7 @@ const AuthContext = createContext<AuthContextType>({
   signUpWithEmail: async () => {},
   logout: async () => {},
   updateUserPlan: async () => {},
+  updateUserProfile: async () => {},
   error: null,
 });
 
@@ -140,8 +143,27 @@ export const AuthProvider: React.FC<{children: React.ReactNode}> = ({ children }
     }
   };
 
+  const updateUserProfile = async (data: Partial<UserProfile>) => {
+    if (!user || !profile) return;
+    try {
+      setLoading(true);
+      await updateDoc(doc(db, 'users', user.uid), {
+        ...data,
+        updatedAt: serverTimestamp(),
+      });
+      const updatedDoc = await getDoc(doc(db, 'users', user.uid));
+      if (updatedDoc.exists()) {
+        setProfile(updatedDoc.data() as UserProfile);
+      }
+    } catch (error) {
+      handleFirestoreError(error, OperationType.UPDATE, `users/${user.uid}`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ user, profile, loading, signInWithGoogle, signInWithEmail, signUpWithEmail, logout, updateUserPlan, error }}>
+    <AuthContext.Provider value={{ user, profile, loading, signInWithGoogle, signInWithEmail, signUpWithEmail, logout, updateUserPlan, updateUserProfile, error }}>
       {children}
     </AuthContext.Provider>
   );

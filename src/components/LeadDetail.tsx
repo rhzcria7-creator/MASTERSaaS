@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { 
   DollarSign, 
@@ -5,12 +6,16 @@ import {
   BarChart3, 
   Mail, 
   Phone,
-  Layout
+  Layout,
+  Trash
 } from 'lucide-react';
 import { MetricCard } from './BaseLayout';
 import BorderGlow from './react-bits/BorderGlow';
 import FluidGlass from './react-bits/FluidGlass';
 import { Canvas } from '@react-three/fiber';
+import { getDoc, doc } from 'firebase/firestore';
+import { db } from '../lib/firebase';
+import { deleteLead, Lead } from '../services/leadService';
 
 const timeline = [
   { title: 'Proposal sent', info: '2 hours ago • by David Miller', active: true },
@@ -19,7 +24,26 @@ const timeline = [
   { title: 'Lead created', info: '1 week ago • Auto-import', active: false },
 ];
 
-export const LeadDetail = ({ onBack }: { onBack: () => void }) => {
+export const LeadDetail = ({ leadId, onBack }: { leadId: string | null, onBack: () => void }) => {
+  const [lead, setLead] = useState<Lead | null>(null);
+  
+  useEffect(() => {
+    if (leadId) {
+      getDoc(doc(db, 'leads', leadId)).then(snapshot => {
+        if (snapshot.exists()) {
+          setLead({ id: snapshot.id, ...snapshot.data() } as Lead);
+        }
+      });
+    }
+  }, [leadId]);
+
+  const handleDelete = async () => {
+    if (leadId) {
+        await deleteLead(leadId);
+        onBack();
+    }
+  };
+
   return (
     <motion.div 
       initial={{ opacity: 0, x: 20 }}
@@ -94,11 +118,16 @@ export const LeadDetail = ({ onBack }: { onBack: () => void }) => {
         <div className="lg:col-span-2 space-y-8">
           <BorderGlow>
             <section className="p-8 h-full">
-              <div className="mb-6">
-                <h2 className="text-3xl font-bold text-white mb-3 tracking-tight font-serif italic">Tech Campus Redesign</h2>
-                <p className="text-white/60 leading-relaxed max-w-2xl font-serif">
-                  A comprehensive architectural and technological overhaul of Acme Corp's primary headquarters, focusing on sustainable materials and smart building integrations.
-                </p>
+              <div className="mb-6 flex justify-between items-start">
+                  <div>
+                    <h2 className="text-3xl font-bold text-white mb-3 tracking-tight font-serif italic">{lead?.name || 'Tech Campus Redesign'}</h2>
+                    <p className="text-white/60 leading-relaxed max-w-2xl font-serif">
+                      {lead?.phase || 'A comprehensive architectural and technological overhaul of Acme Corp\'s primary headquarters, focusing on sustainable materials and smart building integrations.'}
+                    </p>
+                  </div>
+                  <button onClick={handleDelete} className="p-3 bg-red-500/10 hover:bg-red-500/20 text-red-500 rounded-lg transition-colors border border-red-500/20">
+                     <Trash size={20} />
+                  </button>
               </div>
               
               <hr className="border-white/10 my-8" />
@@ -178,6 +207,7 @@ export const LeadDetail = ({ onBack }: { onBack: () => void }) => {
                   </div>
                 ))}
               </div>
+
             </section>
           </BorderGlow>
         </aside>

@@ -156,10 +156,22 @@ const TargetCursor = ({
       moveCursor(e.clientX, e.clientY);
 
       if (cursorRef.current && dotRef.current) {
-        const target = e.target as Element;
-        const isText = target instanceof Element &&
-          window.getComputedStyle(target).cursor === "text" ||
-          [
+        const target = e.target as HTMLElement;
+        
+        let isText = false;
+        if (target && target.nodeType === 1) { // 1 = ELEMENT_NODE
+          try {
+            const style = window.getComputedStyle(target);
+            if (style) {
+               isText = style.cursor === "text";
+            }
+          } catch (e) {
+            // Silently ignore - target not an element or inaccessible
+          }
+        }
+        
+        const tagName = target && target.tagName ? target.tagName.toUpperCase() : "";
+        isText = isText || [
             "P",
             "H1",
             "H2",
@@ -170,7 +182,8 @@ const TargetCursor = ({
             "SPAN",
             "INPUT",
             "TEXTAREA",
-          ].includes(target && target.tagName ? target.tagName : "");
+          ].includes(tagName);
+          
         if (isText) {
           cursorRef.current.classList.add("text-mode");
         } else {

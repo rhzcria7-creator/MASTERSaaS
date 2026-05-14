@@ -13,12 +13,14 @@ service cloud.firestore {
 
     function isValidUser(data) {
       return data.keys().hasAll(['email', 'role', 'plan', 'createdAt', 'updatedAt']) &&
-             data.keys().size() == 5 &&
              data.email is string && data.email.size() <= 256 &&
              data.role is string && (data.role == 'user' || data.role == 'admin') &&
              data.plan is string && (data.plan == 'free' || data.plan == 'pro' || data.plan == 'max' || data.plan == 'none') &&
              data.createdAt is timestamp &&
-             data.updatedAt is timestamp;
+             data.updatedAt is timestamp &&
+             (!('displayName' in data) || data.displayName is string) &&
+             (!('photoURL' in data) || data.photoURL is string) &&
+             (!('linktreeUrl' in data) || data.linktreeUrl is string);
     }
 
     match /users/{userId} {
@@ -40,7 +42,7 @@ service cloud.firestore {
         (
           isAdmin() ||
           (
-            incoming().diff(existing()).affectedKeys().hasOnly(['plan', 'updatedAt']) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['plan', 'updatedAt', 'displayName', 'photoURL', 'linktreeUrl']) &&
             incoming().updatedAt == request.time &&
             incoming().email == existing().email &&
             incoming().role == existing().role &&
@@ -50,6 +52,39 @@ service cloud.firestore {
       );
 
       allow delete: if isAdmin();
+    }
+
+    function isValidLead(data) {
+      return data.keys().hasAll(['name', 'phase', 'userId', 'createdAt']) &&
+             data.keys().size() == 4 &&
+             data.name is string && data.name.size() > 0 &&
+             data.phase is string && data.phase.size() > 0 &&
+             data.userId is string && data.userId.size() > 0 &&
+             data.createdAt is timestamp;
+    }
+
+    match /leads/{leadId} {
+      allow get: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+
+      allow create: if isSignedIn() && isValidId(leadId) &&
+                       isValidLead(incoming()) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().createdAt == request.time;
+
+      allow update: if (
+        isSignedIn() && existing().userId == request.auth.uid && isValidId(leadId) && isValidLead(incoming()) &&
+        (
+          isAdmin() ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'phase']) &&
+            incoming().userId == existing().userId &&
+            incoming().createdAt == existing().createdAt
+          )
+        )
+      );
+
+      allow delete: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
     }
   }
 }

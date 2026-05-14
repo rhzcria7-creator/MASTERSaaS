@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import { useAuth, UserPlan } from '../contexts/AuthContext';
 import { useTranslation } from '../contexts/TranslationContext';
 import BorderGlow from './react-bits/BorderGlow';
