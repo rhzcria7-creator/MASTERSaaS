@@ -3,16 +3,8 @@ import {
   Building2, 
   ArrowRight,
   Plus,
-  Zap,
-  Layout,
-  Cpu,
-  Layers,
   TrendingUp,
-  Slack,
-  Github,
-  Database,
-  Globe,
-  Monitor
+  Layout
 } from 'lucide-react';
 import { MetricCard } from './BaseLayout';
 import ShinyText from './react-bits/ShinyText';
@@ -25,11 +17,11 @@ import { useAuth } from '../contexts/AuthContext';
 import { subscribeToLeads, Lead, addLead } from '../services/leadService';
 
 const ecosystemItems = [
-  <div key="1" className="flex items-center gap-4 text-white/40 font-mono tracking-widest"><Slack size={18}/> SLACK</div>,
-  <div key="2" className="flex items-center gap-4 text-white/40 font-mono tracking-widest"><Github size={18}/> GITHUB</div>,
-  <div key="3" className="flex items-center gap-4 text-white/40 font-mono tracking-widest"><Database size={18}/> SUPABASE</div>,
-  <div key="4" className="flex items-center gap-4 text-white/40 font-mono tracking-widest"><Globe size={18}/> VERCEL</div>,
-  <div key="5" className="flex items-center gap-4 text-white/40 font-mono tracking-widest"><Monitor size={18}/> SALESFORCE</div>,
+  <div key="1" className="flex items-center gap-4 text-white/40 font-mono tracking-widest">SLACK</div>,
+  <div key="2" className="flex items-center gap-4 text-white/40 font-mono tracking-widest">GITHUB</div>,
+  <div key="3" className="flex items-center gap-4 text-white/40 font-mono tracking-widest">SUPABASE</div>,
+  <div key="4" className="flex items-center gap-4 text-white/40 font-mono tracking-widest">VERCEL</div>,
+  <div key="5" className="flex items-center gap-4 text-white/40 font-mono tracking-widest">SALESFORCE</div>,
 ];
 
 const menuItems = [
@@ -106,7 +98,33 @@ export const Dashboard = ({ onProjectClick }: { onProjectClick: (id: string) => 
             className="bg-transparent border-0 shadow-none h-full"
           />
         </BorderGlow>
-        {/* ... Other metrics ... */}
+        <BorderGlow className="h-full">
+          <MetricCard 
+            title={t('dashboard.active')} 
+            value="98.5%" 
+            subtitle="Uptime" 
+            icon={Layout}
+            className="bg-transparent border-0 shadow-none h-full"
+          />
+        </BorderGlow>
+        <BorderGlow className="h-full">
+          <MetricCard 
+            title={t('dashboard.flow')} 
+            value="24" 
+            subtitle="Flows ativos" 
+            icon={Plus}
+            className="bg-transparent border-0 shadow-none h-full"
+          />
+        </BorderGlow>
+        <BorderGlow className="h-full">
+          <MetricCard 
+            title={t('dashboard.partners')} 
+            value="12" 
+            subtitle="Integrações" 
+            icon={Building2}
+            className="bg-transparent border-0 shadow-none h-full"
+          />
+        </BorderGlow>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">

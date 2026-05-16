@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import { 
   Users, 
   LayoutDashboard, 
@@ -7,14 +8,13 @@ import {
   Search, 
   Settings,
   ArrowLeft, 
-  Edit, 
+  Edit,
   DollarSign, 
   Clock, 
   TrendingUp, 
   ArrowRight,
   Mail,
   Phone,
-  Paperclip,
   CheckCircle2,
   Lock,
   EyeOff,
@@ -27,7 +27,6 @@ import {
 import Dock from './react-bits/Dock';
 import GlassIcons from './react-bits/GlassIcons';
 import { useTranslation } from '../contexts/TranslationContext';
-
 import MetallicPaint from './react-bits/MetallicPaint';
 
 /**
