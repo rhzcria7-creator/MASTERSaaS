@@ -1,8 +1,91 @@
+```gitignore
+# Dependencies
 node_modules/
-build/
+
+# Build outputs
 dist/
-coverage/
-.DS_Store
+build/
+.next/
+.nuxt/
+out/
+
+# Logs
 *.log
-.env*
-!.env.example
+
+# Environment variables
+.env
+.env.local
+*.env.*
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.git*
+*.pot
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.hypothesis/
+
+# Node.js
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+node_modules/
+dist/
+public/dist
+coverage/
+.nyc_output
+.npm
+.npmrc
+package-lock.json
+yarn.lock
+.env.test
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.next
+.nuxt
+.vercel
+.netlify
+
+# TypeScript
+*.tsbuildinfo
+*.bak
+*.tmp
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+.DS_Store
+Thumbs.db
+```

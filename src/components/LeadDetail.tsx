@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { 
   DollarSign, 
@@ -11,8 +10,6 @@ import {
 } from 'lucide-react';
 import { MetricCard } from './BaseLayout';
 import BorderGlow from './react-bits/BorderGlow';
-import FluidGlass from './react-bits/FluidGlass';
-import { Canvas } from '@react-three/fiber';
 import { getDoc, doc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { deleteLead, Lead } from '../services/leadService';
@@ -89,18 +86,6 @@ export const LeadDetail = ({ leadId, onBack }: { leadId: string | null, onBack: 
                 <div className="text-4xl font-bold text-white leading-none tracking-tighter">75%</div>
                 <div className="text-xs font-bold text-primary mb-1 uppercase tracking-widest">High</div>
               </div>
-            </div>
-            
-            <div className="absolute right-[-20px] top-[-20px] w-32 h-32 opacity-80">
-              <Canvas camera={{ position: [0, 0, 4], fov: 45 }}>
-                <FluidGlass 
-                  color="#5A5A40"
-                  thickness={1.5}
-                  roughness={0.2}
-                  rotationSpeed={0.5}
-                  envIntensity={2}
-                />
-              </Canvas>
             </div>
 
             <div className="w-full bg-white/10 rounded-full h-1 overflow-hidden mt-auto">

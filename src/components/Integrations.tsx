@@ -6,14 +6,9 @@ import {
   ArrowRight,
   ExternalLink,
   Code,
-  Zap,
-  Globe,
-  Database,
-  Slack,
-  Github
+  Zap
 } from 'lucide-react';
 import BorderGlow from './react-bits/BorderGlow';
-import GlassIcons from './react-bits/GlassIcons';
 
 const integrations = [
   {
@@ -45,12 +40,7 @@ const integrations = [
   },
 ];
 
-const ecosystemItems = [
-  { icon: <Globe size={24} />, label: 'Web', color: 'blue' },
-  { icon: <Database size={24} />, label: 'DB', color: 'purple' },
-  { icon: <Slack size={24} />, label: 'Slack', color: 'red' },
-  { icon: <Github size={24} />, label: 'Git', color: 'indigo' },
-];
+const ecosystemItems = [];
 
 export const Integrations = () => {
   return (
@@ -63,11 +53,6 @@ export const Integrations = () => {
         <div>
           <h2 className="text-5xl italic font-serif font-medium text-white tracking-tighter mb-4">Plugin Matrix</h2>
           <p className="text-[11px] font-bold text-primary uppercase tracking-[0.3em]">Architectural Connectors</p>
-        </div>
-
-        <div className="flex flex-col gap-6">
-          <p className="text-sm italic font-serif text-white/50">Featured Ecosystem</p>
-          <GlassIcons items={ecosystemItems} />
         </div>
 
         <div className="bg-white/5 rounded-full flex items-center px-8 py-5 gap-5 shadow-inner border border-white/10">
